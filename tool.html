@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gửi một chút chân thành</title>
+    <style>
+        :root {
+            --bg: #fafafa;
+            --primary: #4a4a4a;
+            --accent: #8e9aaf;
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--bg);
+            font-family: "Palatino Linotype", "Book Antiqua", Palatino, serif;
+            color: var(--primary);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .card {
+            background: #fff;
+            padding: 40px;
+            max-width: 450px;
+            border-radius: 2px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.05);
+            position: relative;
+            z-index: 10;
+            transition: 0.5s;
+        }
+
+        h2 {
+            font-weight: normal;
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            color: #2c3e50;
+        }
+
+        p {
+            line-height: 1.8;
+            font-size: 1.05rem;
+            margin-bottom: 20px;
+        }
+
+        .highlight {
+            color: #d1a3a4;
+            font-weight: bold;
+        }
+
+        .footer-note {
+            font-size: 0.85rem;
+            color: #999;
+            margin-top: 30px;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+        }
+
+        /* Hiệu ứng hạt bụi (Dust particles) thay vì tim bay để sang trọng hơn */
+        .particle {
+            position: absolute;
+            background: rgba(142, 154, 175, 0.2);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: rise 10s infinite ease-in;
+        }
+
+        @keyframes rise {
+            0% { transform: translateY(0) scale(1); opacity: 0; }
+            50% { opacity: 0.5; }
+            100% { transform: translateY(-100vh) scale(1.2); opacity: 0; }
+        }
+
+        .btn {
+            border: none;
+            background: none;
+            color: #d1a3a4;
+            cursor: pointer;
+            font-size: 1rem;
+            padding: 0;
+            text-decoration: underline;
+            text-underline-offset: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div id="content">
+            <h2>Chào cậu,</h2>
+            <p>Có những người ta chưa từng gặp mặt, nhưng qua những dòng tin hay cách họ nhìn nhận thế giới, ta bỗng thấy một <span class="highlight">sự kết nối lạ kỳ</span>.</p>
+            <p>Không phải là cảm giác "thích" từ cái nhìn đầu tiên, mà là sự trân trọng dành cho một tâm hồn đồng điệu.</p>
+            <button class="btn" onclick="nextStep()">Cậu có tin vào điều đó không?</button>
+        </div>
+        <div class="footer-note">Gửi từ một người đang mỉm cười khi nghĩ về cậu.</div>
+    </div>
+
+    <script>
+        // Tạo hiệu ứng hạt bụi bay
+        function createParticle() {
+            const p = document.createElement('div');
+            p.classList.add('particle');
+            const size = Math.random() * 5 + 2 + 'px';
+            p.style.width = size;
+            p.style.height = size;
+            p.style.left = Math.random() * 100 + 'vw';
+            p.style.bottom = '-10px';
+            p.style.animationDuration = Math.random() * 5 + 5 + 's';
+            document.body.appendChild(p);
+            setTimeout(() => p.remove(), 10000);
+        }
+        setInterval(createParticle, 300);
+
+        function nextStep() {
+            const content = document.getElementById('content');
+            content.style.opacity = 0;
+            setTimeout(() => {
+                content.innerHTML = `
+                    <h2>Thực ra là...</h2>
+                    <p>Tớ không định nói những lời đường mật, chỉ là tớ thấy <span class="highlight">năng lượng của cậu</span> khiến một ngày của tớ nhẹ nhàng hơn rất nhiều.</p>
+                    <p>Mong rằng một ngày gần nhất, chúng ta có thể ngồi lại, không phải qua màn hình, mà là ở một quán quen nào đó. Được chứ?</p>
+                    <p>✨</p>
+                `;
+                content.style.opacity = 1;
+            }, 500);
+        }
+    </script>
+</body>
+</html>
